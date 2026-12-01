@@ -1,5 +1,4 @@
-import fs from "fs";
-import path from "path";
+import manifest from "./media-manifest.json";
 
 /**
  * Maps an original image path (as written in portfolio.ts) to the lightweight
@@ -11,7 +10,10 @@ import path from "path";
  *
  * If an optimized copy doesn't exist yet (e.g. a new image was added and the
  * script hasn't been run), the original file is used so nothing breaks.
- * Server-only: reads the filesystem at build time.
+ *
+ * Which copies exist comes from data/media-manifest.json (written by the
+ * script) rather than checking the disk: disk lookups make Next.js bundle the
+ * whole public/ folder into Vercel's server functions, which breaks deploys.
  */
 export interface Media {
   display: string;
@@ -20,8 +22,8 @@ export interface Media {
   poster?: string;
 }
 
-const publicDir = path.join(process.cwd(), "public");
-const exists = (urlPath: string) => fs.existsSync(path.join(publicDir, urlPath));
+const available = new Set<string>(manifest);
+const exists = (urlPath: string) => available.has(urlPath);
 
 export function getMedia(src: string): Media {
   const original: Media = { display: src, full: src, video: false };

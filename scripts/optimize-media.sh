@@ -9,6 +9,7 @@
 #                             <name>.poster.jpg     first frame, shown while loading
 #
 # Run after adding or changing images:   npm run optimize
+# (then commit public/optimized and data/media-manifest.json)
 # Files that are already up to date are skipped.
 # Requires: ffmpeg (brew install ffmpeg) and macOS `sips`.
 
@@ -71,4 +72,13 @@ find design photography -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '
     esac
   done
 
-echo "Done. Optimized media: $(du -sh "$OUT" | cut -f1)"
+# List of optimized files, read by data/media.ts (avoids filesystem lookups at
+# runtime, which would bundle all of public/ into Vercel's server functions).
+MANIFEST=../data/media-manifest.json
+{
+  echo "["
+  find "$OUT" -type f ! -name '.DS_Store' | sort | sed 's#^#  "/#; s#$#",#' | sed '$ s/,$//'
+  echo "]"
+} > "$MANIFEST"
+
+echo "Done. Optimized media: $(du -sh "$OUT" | cut -f1)  (manifest: data/media-manifest.json)"
