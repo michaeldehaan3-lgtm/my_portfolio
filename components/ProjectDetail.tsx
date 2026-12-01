@@ -1,6 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Project, ProjectImage } from "@/data/portfolio";
+import { getMedia } from "@/data/media";
+import ProjectGallery, { GalleryGroup } from "@/components/ProjectGallery";
 import TypewriterBottom from "@/components/TypewriterBottom";
 
 interface ProjectDetailProps {
@@ -44,38 +45,26 @@ function getYoutubeEmbedUrl(url: string, autoplay = false): string | null {
   return embedUrl;
 }
 
-function ProjectImageFigure({
-  img,
-  alt,
-}: {
-  img: ProjectImage;
-  alt: string;
-}) {
-  return (
-    <figure className="project-detail__figure">
-      <div className="project-detail__image-wrap">
-        <Image
-          src={img.src}
-          alt={img.caption || alt}
-          width={1200}
-          height={800}
-          className="project-detail__image"
-          unoptimized
-        />
-      </div>
-      {img.caption && (
-        <figcaption className="project-detail__figcaption">{img.caption}</figcaption>
-      )}
-    </figure>
-  );
-}
-
 export default function ProjectDetail({ project, basePath }: ProjectDetailProps) {
   const backLabel = `Back to ${sectionLabel(basePath)}`;
   const backHref = `/${basePath}`;
   const youtubeEmbedUrl = project.youtubeUrl
     ? getYoutubeEmbedUrl(project.youtubeUrl, project.youtubeAutoplay)
     : null;
+
+  const toItem = (img: ProjectImage, n: number) => ({
+    ...getMedia(img.src),
+    caption: img.caption,
+    alt: img.caption || `${project.title} image ${n}`,
+  });
+  let n = 0;
+  const galleryGroups: GalleryGroup[] = project.imageGroups?.length
+    ? project.imageGroups.map((group) => ({
+        title: group.title,
+        grid: true,
+        items: group.images.map((img) => toItem(img, ++n)),
+      }))
+    : [{ items: project.images.map((img) => toItem(img, ++n)) }];
 
   return (
     <article
@@ -162,36 +151,7 @@ export default function ProjectDetail({ project, basePath }: ProjectDetailProps)
         </div>
       )}
 
-      {project.slug !== "oberon" && project.imageGroups?.length ? (
-        <div className="project-detail__image-groups">
-          {project.imageGroups.map((group, groupIndex) => (
-            <section key={groupIndex} className="project-detail__image-group">
-              <div className="project-detail__images project-detail__images--grid-2x2">
-                {group.images.map((img, imageIndex) => (
-                  <ProjectImageFigure
-                    key={imageIndex}
-                    img={img}
-                    alt={`${project.title} image ${groupIndex * 4 + imageIndex + 1}`}
-                  />
-                ))}
-              </div>
-              <h2 className="project-detail__image-group-title">{group.title}</h2>
-            </section>
-          ))}
-        </div>
-      ) : (
-        project.slug !== "oberon" && (
-          <div className="project-detail__images">
-            {project.images.map((img, i) => (
-              <ProjectImageFigure
-                key={i}
-                img={img}
-                alt={`${project.title} image ${i + 1}`}
-              />
-            ))}
-          </div>
-        )
-      )}
+      {project.slug !== "oberon" && <ProjectGallery groups={galleryGroups} />}
 
       {project.slug !== "oberon" && (
         <p className="project-detail__back">

@@ -117,7 +117,7 @@ export const architecture = sortProjectsByYear([
       location: "Calgary, Alberta",
     },
     images: [
-      { src: "/design/braeside/images/01.jpg" },
+      { src: "/design/braesidehill/cover.jpg" },
     ],
   },
   {
@@ -131,7 +131,7 @@ export const architecture = sortProjectsByYear([
       location: "Calgary, Alberta",
     },
     images: [
-      { src: "/design/braesideicon/images/01.jpg" },
+      { src: "/design/braesideicon/cover.jpg" },
     ],
   },
   {

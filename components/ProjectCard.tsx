@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Project } from "@/data/portfolio";
+import { getMedia } from "@/data/media";
 
 interface ProjectCardProps {
   project: Project;
@@ -7,8 +8,8 @@ interface ProjectCardProps {
 }
 
 export default function ProjectCard({ project, basePath }: ProjectCardProps) {
-  const thumbnailSrc =
-    project.coverImage ?? project.images[0]?.src ?? "";
+  const coverSrc = project.coverImage ?? project.images[0]?.src ?? "";
+  const thumbnailSrc = coverSrc ? getMedia(coverSrc).display : "";
   const href = `/${basePath}/${project.slug}`;
 
   return (
@@ -20,6 +21,8 @@ export default function ProjectCard({ project, basePath }: ProjectCardProps) {
           <img
             src={thumbnailSrc}
             alt={project.title}
+            loading="lazy"
+            decoding="async"
             className="project-card__image"
           />
         </div>
