@@ -98,12 +98,12 @@ export const architecture = sortProjectsByYear([
       location: "Calgary, Canada",
     },
     images: [
-      { src: "/design/resonantground/images/01.jpg" },
+      { src: "/design/resonantground/images/04.jpg" }, // black & white model
+      { src: "/design/resonantground/images/02.jpg" }, // elevation
+      { src: "/design/resonantground/images/03.jpg" }, // elevation
       { src: "/design/resonantground/images/05.jpg", caption: "Floor 1" },
       { src: "/design/resonantground/images/06.jpg", caption: "Floor 3" },
-      { src: "/design/resonantground/images/02.jpg" },
-      { src: "/design/resonantground/images/03.jpg" },
-      { src: "/design/resonantground/images/04.jpg" },
+      { src: "/design/resonantground/images/01.jpg" }, // aerial isometric
     ],
   },
   {

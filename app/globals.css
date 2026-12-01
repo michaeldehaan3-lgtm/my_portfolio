@@ -481,30 +481,34 @@ a:hover img {
   display: block;
 }
 
-.project-detail--resonant-ground .project-detail__figure:first-child .project-detail__image-wrap {
-  width: 50%;
-  margin-left: auto;
-  margin-right: auto;
-  display: block;
-}
-
+/* 2–3: elevations */
 .project-detail--resonant-ground .project-detail__figure:nth-child(2) .project-detail__image-wrap,
 .project-detail--resonant-ground .project-detail__figure:nth-child(3) .project-detail__image-wrap {
-  width: 54%;
-  margin-left: auto;
-  margin-right: auto;
-  display: block;
-}
-
-.project-detail--resonant-ground .project-detail__figure:nth-child(4) .project-detail__image-wrap,
-.project-detail--resonant-ground .project-detail__figure:nth-child(5) .project-detail__image-wrap {
   width: 60%;
   margin-left: auto;
   margin-right: auto;
   display: block;
 }
 
+/* 4–5: floor plans */
+.project-detail--resonant-ground .project-detail__figure:nth-child(4) .project-detail__image-wrap,
+.project-detail--resonant-ground .project-detail__figure:nth-child(5) .project-detail__image-wrap {
+  width: 54%;
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+}
+
+/* 6: aerial isometric */
 .project-detail--resonant-ground .project-detail__figure:nth-child(6) .project-detail__image-wrap {
+  width: 50%;
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+}
+
+/* 1: black & white model */
+.project-detail--resonant-ground .project-detail__figure:nth-child(1) .project-detail__image-wrap {
   width: 32%;
   margin-left: auto;
   margin-right: auto;
@@ -794,7 +798,7 @@ a:hover img {
   .project-detail--sonic-storage .project-detail__image-wrap,
   .project-detail--braeside .project-detail__image-wrap,
   .project-detail--braeside-icon .project-detail__image-wrap,
-  .project-detail--resonant-ground .project-detail__figure:first-child .project-detail__image-wrap {
+  .project-detail--resonant-ground .project-detail__figure:nth-child(6) .project-detail__image-wrap {
     width: 90%;
   }
 
@@ -842,15 +846,15 @@ a:hover img {
 
   .project-detail--resonant-ground .project-detail__figure:nth-child(2) .project-detail__image-wrap,
   .project-detail--resonant-ground .project-detail__figure:nth-child(3) .project-detail__image-wrap {
-    width: 54%;
+    width: 60%;
   }
 
   .project-detail--resonant-ground .project-detail__figure:nth-child(4) .project-detail__image-wrap,
   .project-detail--resonant-ground .project-detail__figure:nth-child(5) .project-detail__image-wrap {
-    width: 60%;
+    width: 54%;
   }
 
-  .project-detail--resonant-ground .project-detail__figure:nth-child(6) .project-detail__image-wrap {
+  .project-detail--resonant-ground .project-detail__figure:nth-child(1) .project-detail__image-wrap {
     width: 80%;
   }
 
