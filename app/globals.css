@@ -240,6 +240,12 @@ a:hover img {
   margin-right: auto;
 }
 
+.project-card--hardturm .project-card__image-wrap {
+  width: 62%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .project-card__caption {
   font-size: 1.2rem;
   text-transform: uppercase;
@@ -751,7 +757,8 @@ a:hover img {
   .project-card--sonic-storage .project-card__image-wrap,
   .project-card--resonant-ground .project-card__image-wrap,
   .project-card--braeside .project-card__image-wrap,
-  .project-card--braeside-icon .project-card__image-wrap {
+  .project-card--braeside-icon .project-card__image-wrap,
+  .project-card--hardturm .project-card__image-wrap {
     width: 85%;
   }
 
@@ -1057,4 +1064,237 @@ video.project-detail__image {
 
   .lightbox__arrow--prev { left: var(--space-md); }
   .lightbox__arrow--next { right: var(--space-md); }
+}
+
+/* --- Hardturm: sections with a title + short text above each set of images --- */
+.project-detail--hardturm {
+  --hardturm-block: 86%;
+  --hardturm-gap: var(--space-md);
+}
+
+.project-detail--hardturm .project-detail__image-groups {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-xl) * 2);
+  margin-bottom: var(--space-xl);
+}
+
+.project-detail--hardturm .project-detail__image-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-detail--hardturm .project-detail__image-group-title,
+.project-detail--hardturm .project-detail__image-group-text {
+  width: var(--hardturm-block);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.project-detail--hardturm .project-detail__image-group-title {
+  order: -2;
+  margin-top: 0;
+  margin-bottom: var(--space-xs);
+  font-size: var(--size-nav);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.project-detail--hardturm .project-detail__image-group-text {
+  order: -1;
+  max-width: 62ch;
+  margin-left: calc((100% - var(--hardturm-block)) / 2);
+  margin-top: 0;
+  margin-bottom: var(--space-md);
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.project-detail--hardturm .project-detail__images {
+  width: var(--hardturm-block);
+  margin: 0 auto;
+  gap: var(--space-lg) var(--hardturm-gap);
+}
+
+.project-detail--hardturm .project-detail__images--grid-2x2,
+.project-detail--hardturm .project-detail__images--grid-3 {
+  display: grid;
+}
+
+.project-detail--hardturm .project-detail__images--grid-2x2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.project-detail--hardturm .project-detail__images--grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.project-detail--hardturm .project-detail__images--stack .project-detail__image-wrap {
+  width: 72%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* the opening render and the Public Realm renders run wider */
+.project-detail--hardturm .project-detail__image-group:first-child .project-detail__image-wrap,
+.project-detail--hardturm .project-detail__image-group:last-child .project-detail__image-wrap {
+  width: 100%;
+}
+
+.project-detail--hardturm .project-detail__figcaption {
+  text-align: center;
+}
+
+.project-detail--hardturm .project-detail__images--stack .project-detail__figcaption {
+  max-width: 72%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 768px) {
+  .project-detail--hardturm {
+    --hardturm-block: 100%;
+  }
+
+  .project-detail--hardturm .project-detail__images--grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-detail--hardturm .project-detail__images--stack .project-detail__image-wrap,
+  .project-detail--hardturm .project-detail__images--stack .project-detail__figcaption {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .project-detail--hardturm .project-detail__image-group-text {
+    margin-left: 0;
+  }
+}
+
+/* --- Lightbox legend (map keys) --- */
+.lightbox__body {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.lightbox__figure--with-legend .lightbox__media > * {
+  max-width: min(58vw, 900px);
+}
+
+.lightbox__legend {
+  flex: none;
+  max-height: 82vh;
+  overflow-y: auto;
+  padding: var(--space-md);
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--lightbox-ink);
+}
+
+.lightbox__legend-title {
+  margin: 0 0 var(--space-sm);
+  font-size: var(--size-caption);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lightbox__legend ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.lightbox__legend--two-col ul {
+  grid-template-columns: repeat(2, auto);
+  column-gap: var(--space-md);
+}
+
+.lightbox__legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  white-space: nowrap;
+}
+
+.lightbox__legend-heading {
+  margin-top: var(--space-xs);
+  font-weight: 700;
+}
+
+.lightbox__swatch {
+  flex: none;
+  width: 18px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox__swatch--fill {
+  background: var(--swatch);
+}
+
+.lightbox__swatch--line {
+  height: 3px;
+  background: var(--swatch);
+}
+
+.lightbox__swatch--dashed {
+  height: 4px;
+  background: repeating-linear-gradient(90deg, var(--swatch) 0 6px, transparent 6px 10px);
+}
+
+.lightbox__swatch--ring {
+  width: 12px;
+  height: 12px;
+  margin: 0 3px;
+  border: 3px solid var(--swatch);
+  border-radius: 50%;
+}
+
+.lightbox__swatch--hatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: repeating-linear-gradient(-45deg, var(--swatch) 0 2px, transparent 2px 5px);
+}
+
+.lightbox__swatch--arrow {
+  height: 2px;
+  background: var(--swatch);
+  position: relative;
+}
+
+.lightbox__swatch--arrow::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: -4px;
+  border-left: 7px solid var(--swatch);
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+
+@media (max-width: 768px) {
+  .lightbox__body {
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .lightbox__figure--with-legend .lightbox__media > * {
+    max-width: 100%;
+    max-height: 50vh;
+  }
+
+  .lightbox__legend {
+    max-height: 28vh;
+    width: 100%;
+  }
 }

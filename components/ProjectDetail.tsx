@@ -55,20 +55,22 @@ export default function ProjectDetail({ project, basePath }: ProjectDetailProps)
   const toItem = (img: ProjectImage, n: number) => ({
     ...getMedia(img.src),
     caption: img.caption,
+    legend: img.legend,
     alt: img.caption || `${project.title} image ${n}`,
   });
   let n = 0;
   const galleryGroups: GalleryGroup[] = project.imageGroups?.length
     ? project.imageGroups.map((group) => ({
         title: group.title,
-        grid: true,
+        text: group.text,
+        columns: group.columns ?? 2,
         items: group.images.map((img) => toItem(img, ++n)),
       }))
     : [{ items: project.images.map((img) => toItem(img, ++n)) }];
 
   return (
     <article
-      className={`project-detail max-md:min-w-0 max-md:overflow-x-hidden ${project.slug === "buffalo-bull-sheet" ? "project-detail--buffalo-bull-sheet" : ""} ${project.slug === "boy" ? "project-detail--boy" : ""} ${project.slug === "ponderosa" ? "project-detail--ponderosa" : ""} ${project.slug === "role-models" ? "project-detail--role-models" : ""} ${project.slug === "drawing-estrangement" ? "project-detail--drawing-estrangement" : ""} ${project.slug === "steel-and-cable" ? "project-detail--steel-and-cable" : ""} ${project.slug === "sonic-storage" ? "project-detail--sonic-storage" : ""} ${project.slug === "resonant-ground" ? "project-detail--resonant-ground" : ""} ${project.slug === "braeside" ? "project-detail--braeside" : ""} ${project.slug === "braeside-icon" ? "project-detail--braeside-icon" : ""} ${project.slug === "oberon" ? "project-detail--oberon" : ""}`}
+      className={`project-detail max-md:min-w-0 max-md:overflow-x-hidden project-detail--${project.slug}`}
     >
       {project.slug !== "oberon" && (
         <h1 className="project-detail__title max-md:break-words">{project.title}</h1>

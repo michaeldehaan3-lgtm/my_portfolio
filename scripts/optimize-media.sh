@@ -34,6 +34,9 @@ resize_still() { # resize_still <src> <dst> <maxdim> <quality>
   h=$(sips -g pixelHeight "$src" | awk '/pixelHeight/{print $2}')
   if (( w > max || h > max )); then
     sips -s format "$fmt" -s formatOptions "$q" -Z "$max" "$src" --out "$dst" >/dev/null
+  elif [[ $fmt == png ]]; then
+    # already small enough: copy as-is (re-saving would undo palette/size savings)
+    cp "$src" "$dst"
   else
     sips -s format "$fmt" -s formatOptions "$q" "$src" --out "$dst" >/dev/null
   fi

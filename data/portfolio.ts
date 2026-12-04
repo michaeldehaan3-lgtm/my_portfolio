@@ -1,10 +1,23 @@
+export interface LegendItem {
+  label: string;
+  color?: string;
+  /** How the swatch is drawn. Default "fill" (a square); "heading" is a sub-title. */
+  type?: "fill" | "line" | "dashed" | "ring" | "arrow" | "hatch" | "heading";
+}
+
 export interface ProjectImage {
   src: string;
   caption?: string;
+  /** Shown beside the image when it is enlarged (click to open). */
+  legend?: LegendItem[];
 }
 
 export interface ProjectImageGroup {
-  title: string;
+  title?: string;
+  /** Short text shown with the section (optional). */
+  text?: string;
+  /** Images per row: 1 (stacked), 2 (default) or 3. */
+  columns?: 1 | 2 | 3;
   images: ProjectImage[];
 }
 
@@ -104,6 +117,196 @@ export const architecture = sortProjectsByYear([
       { src: "/design/resonantground/images/05.jpg", caption: "Floor 1" },
       { src: "/design/resonantground/images/06.jpg", caption: "Floor 3" },
       { src: "/design/resonantground/images/01.jpg" }, // aerial isometric
+    ],
+  },
+  {
+    slug: "hardturm",
+    title: "Hardturm",
+    caption: "Hardturm",
+    description: [
+      "The Hardturm site in Zürich's Escher Wyss district sits along the Limmat River, flanked by two tram corridors. Despite excellent regional access, the area is fragmented: large, disconnected buildings fail to define the street, pedestrian crossings are unsafe, and the riverfront remains largely inaccessible.",
+      "The masterplan introduces a legible block structure that balances density with permeability. A hierarchy of public and semi-private routes guides movement from active, mixed-use street edges toward a reclaimed riverfront promenade. Civic plazas and tree-lined paths meet quieter residential courtyards, while varied building heights keep public spaces bright and comfortable throughout the day.",
+    ],
+    coverImage: "/design/hardturm/cover-cutout.png",
+    metadata: {
+      year: "2025",
+      location: "Zürich, Switzerland",
+    },
+    images: [],
+    imageGroups: [
+      {
+        columns: 1,
+        images: [{ src: "/design/hardturm/images/01.jpg" }],
+      },
+      {
+        title: "Context",
+        text: "The site sits in Zürich's District 5, along the Limmat River and between two active tram corridors.",
+        columns: 2,
+        images: [
+          { src: "/design/hardturm/images/context-city.jpg", caption: "Zürich" },
+          { src: "/design/hardturm/images/02.jpg", caption: "Hardturm, Escher Wyss" },
+        ],
+      },
+      {
+        title: "Site Analysis",
+        text: "Two tram corridors give the site excellent regional access, but it lacks a coherent internal network for pedestrians and cyclists. Existing buildings are sparse, with large footprints that fail to define the street edge, while the gently sloping terrain offers room for subtle spatial definition and stormwater management.",
+        columns: 3,
+        images: [
+          {
+            src: "/design/hardturm/images/analysis-transit.jpg",
+            caption: "Transit + Traffic",
+            legend: [
+              { label: "Roadway load", color: "#FFC74E" },
+              { label: "Transit Line", color: "#ED6A56", type: "line" },
+              { label: "Transit Stop", color: "#CA6A57", type: "ring" },
+              { label: "Building Age", type: "heading" },
+              { label: "Pre 1920", color: "#000000" },
+              { label: "1920–1940", color: "#212121" },
+              { label: "1940–1960", color: "#424242" },
+              { label: "1960–1980", color: "#7A7A7A" },
+              { label: "1980–2000", color: "#A3A3A3" },
+              { label: "Post 2000", color: "#BFBFBF" },
+            ],
+          },
+          {
+            src: "/design/hardturm/images/analysis-zoning.jpg",
+            caption: "Zoning",
+            legend: [
+              { label: "Ra", color: "#74B597" },
+              { label: "IG II", color: "#32AF6B" },
+              { label: "Oe6", color: "#51705E" },
+              { label: "IG I", color: "#523839" },
+              { label: "W5", color: "#4E3F46" },
+              { label: "Z5", color: "#97F8AB" },
+              { label: "E2", color: "#6A525F" },
+              { label: "E1", color: "#18F1AC" },
+              { label: "Fp", color: "#ABAAA5" },
+              { label: "Z6", color: "#8A8A80" },
+              { label: "Oe3", color: "#389739" },
+              { label: "W6", color: "#70704A" },
+              { label: "Ka", color: "#38F9F8" },
+              { label: "Fa", color: "#959B81" },
+              { label: "GW5", color: "#975980" },
+              { label: "W4", color: "#816B42" },
+              { label: "W2", color: "#349292" },
+              { label: "W3", color: "#6A4C58" },
+              { label: "W2bII", color: "#815F43" },
+              { label: "W2bI", color: "#32AD7E" },
+            ],
+          },
+          { src: "/design/hardturm/images/analysis-topography.jpg", caption: "Topography" },
+          { src: "/design/hardturm/images/analysis-vegetation.jpg", caption: "Vegetation" },
+          {
+            src: "/design/hardturm/images/analysis-infrastructure.jpg",
+            caption: "Infrastructure + Mobility",
+            legend: [
+              { label: "Roadway load", color: "#FFC74E" },
+              { label: "Pedestrian", color: "#879BCF", type: "dashed" },
+              { label: "Transit Line", color: "#ED6A56", type: "line" },
+              { label: "Transit Stop", color: "#CA6A57", type: "ring" },
+              { label: "Green Space", color: "#85AD8B" },
+              { label: "Building Footprint", color: "#CCC8C7" },
+              { label: "Primary Access", color: "#111111", type: "arrow" },
+              { label: "Heavy Traffic Area", color: "#B5B3B3", type: "hatch" },
+            ],
+          },
+          {
+            src: "/design/hardturm/images/analysis-built-form.jpg",
+            caption: "Built Form",
+            legend: [
+              { label: "Existing Buildings on Site", color: "#000000" },
+              { label: "Existing Buildings", color: "#808080" },
+            ],
+          },
+        ],
+      },
+      {
+        title: "Constraints + Opportunities",
+        text: "Six principles guided the design: activate the riverfront through continuous public paths; reinforce street edges with mixed-use perimeter blocks; improve connectivity through layered networks; integrate nature with planted transitions; promote density while keeping a human scale; and design public spaces for everyday use, not just programmed activity.",
+        columns: 1,
+        images: [{ src: "/design/hardturm/images/constraints.jpg" }],
+      },
+      {
+        title: "Masterplan",
+        text: "Around 1,500 homes for roughly 3,750 residents (375 people per hectare). About 6% of the floor area, 9,546 m², is commercial: shops, cafés and community uses activate the ground floor along key public edges and support an estimated 380 jobs.",
+        columns: 1,
+        images: [
+          { src: "/design/hardturm/images/03.jpg", caption: "Masterplan" },
+          {
+            src: "/design/hardturm/images/ground-floor-use.jpg",
+            caption: "Ground Floor Use",
+            legend: [
+              { label: "Day Care", color: "#FFC650" },
+              { label: "Restaurant / Café", color: "#ED6A56" },
+              { label: "Mixed-use Commercial", color: "#E60000" },
+            ],
+          },
+        ],
+      },
+      {
+        title: "Open Space Typologies",
+        text: "A tram boulevard forms the central spine, shared streets bring access into the residential blocks, and the riverfront becomes a continuous public promenade that moves from active to calm.",
+        columns: 3,
+        images: [
+          {
+            src: "/design/hardturm/images/open-space-linear.jpg",
+            caption: "Linear Spaces",
+            legend: [
+              { label: "New Defined Pedestrian", color: "#CD7A6A", type: "dashed" },
+              { label: "Riverfront Path", color: "#879BCF", type: "line" },
+              { label: "Bike Lane", color: "#FFC74E", type: "line" },
+            ],
+          },
+          {
+            src: "/design/hardturm/images/open-space-nodal.jpg",
+            caption: "Nodal Spaces",
+            legend: [
+              { label: "Community Areas", color: "#FFC650" },
+              { label: "Plaza", color: "#ED6A56" },
+              { label: "Playground Areas", color: "#E60000" },
+              { label: "Primary Green Space", color: "#A3B4CE" },
+            ],
+          },
+          {
+            src: "/design/hardturm/images/open-space-transitional.jpg",
+            caption: "Transitional Zones",
+            legend: [
+              { label: "Forest Edges", color: "#FFC74E" },
+              { label: "Landscape Buffers", color: "#ED6A56" },
+            ],
+          },
+        ],
+      },
+      {
+        title: "Street Sections",
+        columns: 1,
+        images: [
+          { src: "/design/hardturm/images/04.jpg", caption: "1A: A shared street between two mixed-use blocks, opening onto semi-private courtyards" },
+          { src: "/design/hardturm/images/05.jpg", caption: "2A: A mixed-use edge facing a shared roadway, public plaza and green space" },
+        ],
+      },
+      {
+        title: "Shadow Study",
+        text: "Sun studies on February 21 and November 21, at 9:00, 12:00 and 16:00, tested building heights and orientation so that key public spaces receive daylight year-round.",
+        columns: 1,
+        images: [{ src: "/design/hardturm/images/06.jpg" }],
+      },
+      {
+        title: "Detailed Parcel",
+        text: "A closer look at the interplay between public, private and semi-private zones: plaza seating, tree-lined paths and residential edges.",
+        columns: 1,
+        images: [{ src: "/design/hardturm/images/07.jpg" }],
+      },
+      {
+        title: "Public Realm",
+        columns: 1,
+        images: [
+          { src: "/design/hardturm/images/08.jpg" },
+          { src: "/design/hardturm/images/09.jpg" },
+          { src: "/design/hardturm/images/10.jpg" },
+          { src: "/design/hardturm/images/11.jpg" },
+        ],
+      },
     ],
   },
   {

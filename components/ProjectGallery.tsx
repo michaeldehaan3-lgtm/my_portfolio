@@ -3,17 +3,57 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { Media } from "@/data/media";
+import type { LegendItem } from "@/data/portfolio";
 
 export interface GalleryItem extends Media {
   alt: string;
   caption?: string;
+  legend?: LegendItem[];
+}
+
+/** Key for a map: coloured swatches + labels, shown beside the enlarged image. */
+function Legend({ items }: { items: LegendItem[] }) {
+  return (
+    <aside
+      className={`lightbox__legend${items.length > 12 ? " lightbox__legend--two-col" : ""}`}
+      aria-label="Legend"
+    >
+      <p className="lightbox__legend-title">Legend</p>
+      <ul>
+        {items.map((it, i) =>
+          it.type === "heading" ? (
+            <li key={i} className="lightbox__legend-heading">
+              {it.label}
+            </li>
+          ) : (
+            <li key={i}>
+              <span
+                className={`lightbox__swatch lightbox__swatch--${it.type ?? "fill"}`}
+                style={{ "--swatch": it.color ?? "#999" } as React.CSSProperties}
+                aria-hidden="true"
+              />
+              {it.label}
+            </li>
+          )
+        )}
+      </ul>
+    </aside>
+  );
 }
 
 export interface GalleryGroup {
   title?: string;
-  grid?: boolean;
+  text?: string;
+  /** Images per row: 1 (stacked), 2 or 3. Omit for a plain list. */
+  columns?: 1 | 2 | 3;
   items: GalleryItem[];
 }
+
+const columnClass = {
+  1: " project-detail__images--stack",
+  2: " project-detail__images--grid-2x2",
+  3: " project-detail__images--grid-3",
+} as const;
 
 /** Looping, muted video that only plays while on screen (replaces heavy GIFs). */
 function LazyVideo({ item, className }: { item: GalleryItem; className: string }) {
@@ -129,7 +169,11 @@ function Lightbox({
         </button>
       )}
 
-      <figure className="lightbox__figure" onClick={(e) => e.stopPropagation()}>
+      <figure
+        className={`lightbox__figure${item.legend?.length ? " lightbox__figure--with-legend" : ""}`}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="lightbox__body">
         <div className="lightbox__media">
           {item.video ? (
             <video
@@ -154,6 +198,8 @@ function Lightbox({
               />
             </>
           )}
+        </div>
+        {item.legend?.length ? <Legend items={item.legend} /> : null}
         </div>
         <figcaption className="lightbox__caption">
           {item.caption && <span>{item.caption}</span>}
@@ -227,13 +273,14 @@ export default function ProjectGallery({ groups }: { groups: GalleryGroup[] }) {
           {groups.map((group, gi) => (
             <section key={gi} className="project-detail__image-group">
               <div
-                className={`project-detail__images${group.grid ? " project-detail__images--grid-2x2" : ""}`}
+                className={`project-detail__images${group.columns ? columnClass[group.columns] : ""}`}
               >
                 {group.items.map(renderFigure)}
               </div>
               {group.title && (
                 <h2 className="project-detail__image-group-title">{group.title}</h2>
               )}
+              {group.text && <p className="project-detail__image-group-text">{group.text}</p>}
             </section>
           ))}
         </div>
